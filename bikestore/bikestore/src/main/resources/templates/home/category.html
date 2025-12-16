@@ -1,0 +1,40 @@
+<html layout:decorate="~{shared/layout}">
+    <title layout:fragment="title" th:text="${q}"></title>
+    <section layout:fragment="content">
+        <div class="row">
+            <div class="col-3">
+                <ul>
+                    <li th:each="item: ${categories}">
+                        <a th:href="@{/home/category/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                    </li>
+                </ul>
+                <ul>
+                    <li th:each="item: ${brands}">
+                        <a th:href="@{/home/category/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-9">
+                <p>Page <span th:text="${list.number + 1}"></span> / <span th:text="${list.totalPages}"></span></p>
+                <ul class="pagination">
+                    <li class="page-item" th:each="i: ${#numbers.sequence(1, list.totalPages)}">
+                        <a th:classappend="${list.number == (i - 1)} ? 'active'" class="page-link" th:href="@{/home/category/{id}?page={i}(i=${i})}" th:text="${i}"></a>
+                    </li>
+                </ul>
+                <div>
+                    <h1 th:text="${obj.name}"></h1>
+                </div>
+                <div class="row">
+                    <div class="col-4" th:each="item: ${list}">
+                        <h2 class="h6">
+                            <a th:href="@{/home/details/{id}(id=${item.id})}"
+                                th:text="${item.name}"></a>
+                        </h2>
+                        <p>Model year: <b th:text="${item.modelYear}"></b></p>
+                        <p>Price: <b th:text="${item.listPrice}"></b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</html>

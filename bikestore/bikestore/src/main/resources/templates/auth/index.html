@@ -1,0 +1,24 @@
+<html layout:decorate="~{shared/layout}">
+    <section layout:fragment="content">
+        <p th:if="${param.success}" class="alert alert-success">Login Success</p>
+        <h2>Welcome <b sec:authentication="name"></b></h2>
+        <table>
+          <tr>
+            <th>Id</th>
+            <th th:text="${obj.id}"></th>
+          </tr>
+          <tr>
+            <th>Name</th>
+            <th th:text="${obj.name}"></th>
+          </tr>
+          <tr>
+            <th>Given Name</th>
+            <th th:text="${obj.givenName}"></th>
+          </tr>
+          <tr>
+            <th>Surname</th>
+            <th th:text="${obj.surname}"></th>
+          </tr>
+        </table>
+  </section>
+</html>

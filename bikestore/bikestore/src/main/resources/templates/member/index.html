@@ -1,0 +1,29 @@
+<html layout:decorate="~{shared/layout}">
+    <section layout:fragment="content">
+        <table class="table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Given Name</th>
+                    <th>Surename</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Command</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item: ${list}">
+                    <td th:text="${item.name}"></td>
+                    <td th:text="${item.givenName}"></td>
+                    <td th:text="${item.surename}"></td>
+                    <td th:text="${item.email}"></td>
+                    <td th:text="${item.role}"></td>
+                    <td>
+                        <a class="btn btn-outline-primary" th:href="@{/member/role/{id}(id=${item.id})}">Role</a> |
+                        <a class="btn btn-outline-primary" th:href="@{/member/delete/{id}(id=${item.id})}">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</html>

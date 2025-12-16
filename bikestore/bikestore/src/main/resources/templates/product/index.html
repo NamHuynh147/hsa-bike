@@ -1,0 +1,44 @@
+<html layout:decorate="~{shared/layout}">
+    <section layout:fragment="content">
+        <link rel="stylesheet" href="/css/dataTables.dataTables.min.css">
+        <a class="btn btn-primary" href="/product/add">Add</a>
+        <table id="tbl" class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>Model Year</th>
+                    <th>List Price</th>
+                    <th>Image</th>
+                    <th>Command</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item: ${list}">
+                    <td th:text="${item.id}"></td>
+                    <td th:text="${item.name}"></td>
+                    <td th:text="${item.brand.name}"></td>
+                    <td th:text="${item.category.name}"></td>
+                    <td th:text="${item.modelYear}"></td>
+                    <td th:text="${item.listPrice}"></td>
+                    <td>
+                        <img class="img-fluid" width="80" th:if="${item.imageUrl != null}" th:src="@{/images/{url}(url=${item.imageUrl})}" th:alt="${item.name}"/>
+                    </td>
+                    <td>
+                        <a class="btn btn-outline-primary" th:href="@{/product/edit/{id}(id=${item.id})}">Edit</a> |
+                        <a class="btn btn-outline-primary" th:href="@{/product/delete/{id}(id=${item.id})}">Delete</a>
+                    </td>
+                    
+                </tr>
+            </tbody>
+        </table>
+        <script src="/js/jquery-3.7.1.min.js"></script>
+        <script src="/js/dataTables.min.js"></script>
+        <script>
+            new DataTable(tbl); 
+        </script>
+    </section>
+</html>

@@ -1,0 +1,69 @@
+<html layout:decorate="~{shared/layout}">
+<section layout:fragment="content">
+    <div class="row">
+        <div class="col-5">
+            <form th:object="${obj}" name="frm" th:action="@{/cart/checkout}" method="post">
+                <div>
+                    <label for="">Email</label>
+                    <div>
+                        <input type="email" th:field="*{email}">
+                    </div>
+                </div>
+                <div>
+                    <label for="">Given Name</label>
+                    <div>
+                        <input type="text" th:field="*{givenName}">
+                    </div>
+                </div>
+                <div>
+                    <label for="">surname</label>
+                    <div>
+                        <input type="text" th:field="*{surname}">
+                    </div>
+                </div>
+                <div>
+                    <label for="">address</label>
+                    <div>
+                        <input type="text" th:field="*{address}">
+                    </div>
+                </div>
+                <div>
+                    <label for="">phone</label>
+                    <div>
+                        <input type="number" th:field="*{phone}">
+                    </div>
+                </div>
+                <div>
+                    <button>Checkout</button>
+                </div>
+            </form>
+        </div>
+        <div class="col-7">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                        <th>Command</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${list}">
+                        <td th:text="${item.product.name}"></td>
+                        <td th:text="${item.product.imageUrl}"></td>
+                        <td th:text="${item.product.listPrice}"></td>
+                        <td th:text="${item.quantity}"></td>
+                        <td th:text="${item.amount}"></td>
+                        <td>
+                            <a th:href="@{/cart/delete/{id}(id=${item.id})}">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</html>

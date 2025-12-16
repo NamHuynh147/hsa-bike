@@ -1,0 +1,12 @@
+<html layout:decorate="~{shared/layout}">
+    <section layout:fragment="content"  >
+        <form th:object="${obj}" th:action="@{/product/delete/{id}(id=*{id})}" method="post">
+            <h2 th:text="*{name}"></h2>
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{imageUrl}">
+            <img width="100" th:if="*{imageUrl != null}" th:src="@{/images/{url}(url=*{imageUrl})}" th:alt="*{name}">
+            <button class="btn btn-primary">Are you sure Delete ?</button>
+            <a class="btn btn-outline-primary" href="/product">Cancel</a>
+        </form>
+    </section>
+</html>

@@ -1,0 +1,46 @@
+<html layout:decorate="~{shared/layout}">
+    <title layout:fragment="title" th:text="${obj.name}"></title>
+    <section layout:fragment="content">
+        <div class="row">
+            <div class="col-3">
+                <ul>
+                    <li th:each="item: ${categories}">
+                        <a th:href="@{/home/category/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                    </li>
+                </ul>
+                <ul>
+                    <li th:each="item: ${brands}">
+                        <a th:href="@{/home/category/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-9">
+                <div class="card">
+                    <div class="card-header">
+                        <h1 class="card-title" th:text="${obj.name}"></h1>
+                    </div>
+                    <div class="card-body">
+                        <p>Price: <b th:text="${obj.listPrice}"></b></p>
+                        <p>Model year: <b th:text="${obj.modelYear}"></b></p>
+                        <p>Brand: <a th:href="@{/home/brand/{id}(id=${obj.brand.id})}" th:text="${obj.brand.name}"></a></p>
+                        <p>Category: <a th:href="@{/home/category/{id}(id=${obj.category.id})}" th:text="${obj.category.name}"></a></p>
+                        <form th:action="@{/cart/add}" method="post">
+                            <input type="hidden" th:value="${obj.id}" name="product.id"/>
+                            <input type="number" min="1" value="1" name="quantity"/>
+                            <button>Add to cart</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4" th:each="item: ${list}">
+                        <h2 class="h6">
+                            <a th:href="@{/home/details/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                        </h2>
+                        <p>Model year: <b th:text="${item.modelYear}"></b></p>
+                        <p>Price: <b th:text="${item.listPrice}"></b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</html>

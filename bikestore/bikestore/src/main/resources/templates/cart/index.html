@@ -1,0 +1,47 @@
+<html layout:decorate="~{shared/layout}">
+    <section layout:fragment="content">
+        <form name="frm" th:action="@{/cart/add}" method="post">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                        <th>Command</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item: ${list}">
+                        <td th:text="${item.product.name}"></td>
+                        <td th:text="${item.product.imageUrl}"></td>
+                        <td th:text="${item.product.listPrice}"></td>
+                        <td>
+                            <input th:v="${item.id}" type="number" min="1" name="quantity" th:value="${item.quantity}">
+                        </td>
+                        <td th:text="${item.amount}"></td>
+                        <td>
+                            <a th:href="@{/cart/delete/{id}(id=${item.id})}">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="text-center">
+                <a class="btn btn-primary" href="/cart/checkout">Checkout</a>
+            </div>
+        </form>
+        <script>
+            $(frm).submit(function(ev){
+                ev.preventDefault();
+            })
+            $('input[name="quantity"]').change(function(){
+                let id = $(this).attr('v');
+                console.log(id);
+                $.post('cart/edit' , {'id': id,'quantity': $(this).val(), '_csrf': $(frm['_csrf']).val()}, (d) => {
+                    console.log(d);
+                });               
+            });
+        </script>
+    </section>
+</html>

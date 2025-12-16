@@ -1,0 +1,20 @@
+<form th:object="${obj}" th:action="@{/member/role/{id}(id=*{id})}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <div>
+        <label for="email">Email</label>
+        <div>
+            <input type="text" th:field="*{email}" readonly disabled>
+        </div>
+    </div>
+    <div>
+        <label for="role">Role</label>
+        <div>
+            <select th:field="*{role}">
+                <option th:each="item: ${roles}" th:value="${item}" th:text="${item}"></option>
+            </select>
+        </div>
+    </div>
+    <div>
+        <button>Save Change</button>
+    </div>
+</form>
